@@ -3,6 +3,8 @@
 
 **C++**
 
+Methods are already PascalCase and keep their names.
+
 | oeselect | vallis-chem |
 |---|---|
 | `OESelection` | `select::Selection` |
