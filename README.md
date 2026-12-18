@@ -1,3 +1,35 @@
+> **Archived.** oeselect is no longer developed here. It continues as `vallis.chem.select` (Python) and
+> `vallis::chem::select` (C++) in vallis-chem. The names changed as follows.
+
+**C++**
+
+| oeselect | vallis-chem |
+|---|---|
+| `OESelection` | `select::Selection` |
+| `OESelect` | `select::Select` |
+| `OEResidueSelector` | `select::ResidueSelector` |
+| `OEHasResidueName` | `select::HasResidueName` |
+| `OEHasAtomNameAdvanced` | `select::HasAtomName` |
+| `Selector`, `selector_set`, `parse_selector_set`, `mol_to_selector_set`, `str_selector_set`, `get_selector_string`, `atom_bond_set`, `SelectionError`, `Tagger`, `ComponentFlag`, `Predicate`, `PredicateType` | unchanged, public |
+| `Context`, `SpatialIndex`, `parse_selection`, the concrete predicate classes (`NamePredicate`, `AroundPredicate`, `ByResPredicate`, `AndPredicate`, ...), `glob_match` | `select::detail` |
+| `OESELECT_VERSION_MAJOR`, `_MINOR`, `_PATCH` | removed; `select` shares `libvallis_chem`'s version macros |
+| umbrella `oeselect/oeselect.h`, headers `oeselect/X.h` | `vallis/chem/select.h`, `vallis/chem/select/<snake_case>.h` |
+
+**Python**
+
+Methods are now snake_case; classes stay PascalCase.
+
+| oeselect | `vallis.chem.select` |
+|---|---|
+| `OESelection`, `OESelect`, `OEResidueSelector`, `OEHasResidueName`, `OEHasAtomNameAdvanced` | `Selection`, `Select`, `ResidueSelector`, `HasResidueName`, `HasAtomName` |
+| `OESelection.Parse`, `ToCanonical`, `ContainsPredicate`, `IsEmpty` | `Selection.parse`, `to_canonical`, `contains_predicate`, `is_empty` |
+| `Selector.FromString`, `FromAtom`, `ToString` | `Selector.from_string`, `from_atom`, `to_string` |
+| `OESelect.sele` property | `Select.get_selection()`, and `Select.get_mol()` |
+| `PredicateType.And`, `.Or`, `.Around`, `.BFactor`, `.True_`, `.False_`, ... | `PredicateType` with one attribute per C++ enumerator, spelled as in C++ (`AND`, `OR`, ...) |
+| `EvaluateSelection`, `CountSelection` | removed: they duplicate `select` and `count` |
+| `__version__`, `__version_info__` | removed from the module: `vallis.chem.__version__` is the version |
+| `select`, `count`, `parse`, `selector_set`, `parse_selector_set`, `mol_to_selector_set`, `str_selector_set`, `get_selector_string`, `atom_bond_set` | unchanged |
+
 # OESelect
 
 A high-performance molecular atom selection library for the [OpenEye Toolkits](https://www.eyesopen.com/), providing
